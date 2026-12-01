@@ -12,6 +12,7 @@
   },
   "overrides": {
     "sharp": "^0.35.5",
-    "adm-zip": "^0.6.1"
+    "adm-zip": "^0.6.1",
+    "cross-spawn": "^7.1.0"
   }
 }
