@@ -36,3 +36,12 @@ Model names and keys mirror the app — same var names and defaults. `GRADER` is
 ## Adding a case
 
 An entry in `SCENARIOS` plus a matching block in `cases.yaml`.
+
+## Overrides
+
+`package.json` overrides force patched versions of indirect dependencies. Dependabot doesn't
+update or remove them, so when promptfoo is bumped, check whether each one is still needed.
+
+| Package | Why | Remove when |
+|---|---|---|
+| `cross-spawn` | `@opencode-ai/sdk` pins 7.0.6, which has a Windows command injection bug ([alert 89](https://github.com/joegarb/lookout/security/dependabot/89)) | `@opencode-ai/sdk` allows ≥7.1.0, or is no longer installed |
