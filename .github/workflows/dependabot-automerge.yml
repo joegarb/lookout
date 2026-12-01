@@ -28,3 +28,21 @@ jobs:
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # CI never calls the real AI APIs, so a major SDK bump needs the smoke test.
+      - name: Remind to run the AI smoke test
+        if: >-
+          github.event.action == 'opened' &&
+          steps.meta.outputs.update-type == 'version-update:semver-major'
+        run: |
+          echo "$DEPS" | tr ', ' '\n\n' | grep -qxE 'anthropic|openai' || exit 0
+          gh pr comment "$PR_URL" --body "Major AI SDK upgrade: CI doesn't call the real API. Before merging, run the AI smoke test on this branch:
+
+          \`gh workflow run ai-smoke.yml --ref $BRANCH\`
+
+          or Actions → AI smoke test → Run workflow → branch \`$BRANCH\`."
+        env:
+          DEPS: ${{ steps.meta.outputs.dependency-names }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

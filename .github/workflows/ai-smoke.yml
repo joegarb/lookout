@@ -1,0 +1,28 @@
+name: AI smoke test
+
+# Run by hand on a branch (e.g. a Dependabot major bump of anthropic/openai)
+# to check the real SDK calls still work before merging.
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.3.3
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Smoke test
+        env:
+          AI_SMOKE: "1"
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: uv run pytest tests/test_ai_smoke.py -v -rs
