@@ -5,12 +5,12 @@ description = "Self-hosted homelab security monitor"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "anthropic>=2.10.0",
+    "anthropic>=2.22.0",
     "apscheduler>=3.11.3,<4.0",
     "docker>=7.2.0",
-    "openai>=3.53.0",
-    "pydantic-settings>=2.16.3",
-    "watchdog>=7.1.0",
+    "openai>=3.74.0",
+    "pydantic-settings>=2.16.4",
+    "watchdog>=7.1.1",
 ]
 
 [build-system]
@@ -42,8 +42,8 @@ testpaths = ["tests"]
 
 [dependency-groups]
 dev = [
-    "mypy>=2.4.1",
+    "mypy>=2.5.0",
     "pytest>=9.2.0",
-    "ruff>=0.17.5",
+    "ruff>=0.17.8",
     "types-docker>=7.2.0.20261102",
 ]
